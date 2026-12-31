@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dceaf2">
+<title>Flowers Under the Snow ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;600;700&display=swap');
+
+:root {
+ --ice:#dceaf2;
+ --blue:#7899ae;
+ --dark:#263f55;
+ --pink:#dca9b8;
+ --cream:#fffaf1;
+ --orange:#d58b51;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+ background:#dceaf2;
+ color:var(--dark);
+ font-family:'Nunito',sans-serif;
+ overflow-x:hidden;
+}
+
+#snow {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:10;
+}
+
+.hero {
+ min-height:100svh;
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ text-align:center;
+ padding:80px 20px;
+ overflow:hidden;
+ background:
+ linear-gradient(180deg,#182f4c66,#dceaf2aa),
+ url('https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=1800&q=85')
+ center/cover;
+}
+
+.hero::after {
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 55%,#dceaf2);
+ pointer-events:none;
+}
+
+.hero-content { position:relative; z-index:2; }
+
+.eyebrow {
+ text-transform:uppercase;
+ letter-spacing:4px;
+ font-size:10px;
+ color:#f8e7e9;
+ margin-bottom:25px;
+}
+
+h1,h2,h3,.poetry {
+ font-family:'Cormorant Garamond',serif;
+}
+
+h1 {
+ color:white;
+ font-size:clamp(52px,10vw,95px);
+ font-weight:400;
+ font-style:italic;
+ line-height:1;
+ text-shadow:0 3px 25px #192e4880;
+}
+
+.hero p {
+ color:white;
+ font-size:13px;
+ letter-spacing:1px;
+ line-height:2;
+ max-width:400px;
+ margin:25px auto;
+}
+
+button {
+ cursor:pointer;
+ font-family:inherit;
+}
+
+.main-btn {
+ border:1px solid #fff9;
+ background:#ffffff30;
+ backdrop-filter:blur(10px);
+ color:white;
+ padding:14px 28px;
+ border-radius:40px;
+ font-size:10px;
+ letter-spacing:2px;
+ transition:.3s;
+}
+
+.main-btn:hover {
+ background:#ffffff55;
+ transform:translateY(-3px);
+}
+
+section {
+ min-height:85vh;
+ padding:100px 22px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ text-align:center;
+}
+
+.section-label {
+ font-size:10px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ color:#9b7e91;
+ margin-bottom:15px;
+}
+
+h2 {
+ font-size:clamp(40px,7vw,60px);
+ font-weight:400;
+ font-style:italic;
+ margin-bottom:18px;
+}
+
+.description {
+ max-width:470px;
+ color:#61778a;
+ font-size:13px;
+ line-height:2;
+}
+
+.panel {
+ width:min(100%,650px);
+ background:#ffffff99;
+ border:1px solid #ffffff;
+ border-radius:18px;
+ padding:clamp(25px,6vw,45px);
+ box-shadow:0 15px 60px #6e87951c;
+ backdrop-filter:blur(10px);
+ margin-top:30px;
+}
+
+.fox-container {
+ margin:30px auto 15px;
+ width:220px;
+ height:200px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.fox {
+ font-size:110px;
+ cursor:pointer;
+ filter:drop-shadow(0 10px 10px #6a789533);
+ animation:breathe 3s ease-in-out infinite;
+ user-select:none;
+}
+
+@keyframes breathe {
+ 0%,100% {transform:translateY(0) rotate(-3deg)}
+ 50% {transform:translateY(-10px) rotate(3deg)}
+}
+
+.fox:active { transform:scale(.9); }
+
+#foxMessage {
+ min-height:55px;
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;
+ font-size:25px;
+ color:#a66d83;
+ margin-top:12px;
+}
+
+.flower-garden {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ width:min(100%,500px);
+ margin:30px auto;
+}
+
+.flower {
+ border:1px solid #ffffff;
+ border-radius:15px;
+ background:#ffffff90;
+ min-height:110px;
+ font-size:43px;
+ padding:15px;
+ transition:.3s;
+}
+
+.flower:hover {
+ transform:translateY(-6px) rotate(5deg);
+ background:#fff;
+}
+
+.flower span {
+ display:block;
+ font-size:11px;
+ color:#8a8290;
+ margin-top:8px;
+}
+
+.quote {
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;
+ font-size:clamp(25px,5vw,35px);
+ line-height:1.5;
+ color:#a47791;
+ margin:25px 0;
+}
+
+.surprise-grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:25px;
+}
+
+.surprise {
+ padding:20px 10px;
+ border:1px solid #d6c2d1;
+ border-radius:12px;
+ background:#fffaf5;
+ color:#8e7186;
+ font-size:13px;
+ transition:.3s;
+}
+
+.surprise:hover {
+ background:#f9eaf0;
+ transform:translateY(-3px);
+}
+
+#surpriseText {
+ min-height:100px;
+ margin-top:25px;
+ font-family:'Cormorant Garamond',serif;
+ font-size:26px;
+ font-style:italic;
+ color:#a47791;
+ opacity:0;
+ transition:opacity .5s;
+}
+
+#surpriseText.show { opacity:1; }
+
+.final-scene {
+ background:
+ linear-gradient(#182f4c55,#dceaf2),
+ url('https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=1600&q=85')
+ center/cover;
+ color:white;
+}
+
+.final-scene .description { color:#f5edf2; }
+
+.final-card {
+ background:#ffffffdf;
+ color:#40576b;
+ width:min(100%,650px);
+ padding:35px;
+ border-radius:18px;
+ margin-top:35px;
+ text-align:left;
+ box-shadow:0 20px 70px #172c4033;
+}
+
+.final-card p {
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+ line-height:1.9;
+ margin-bottom:17px;
+}
+
+.final-card h3 {
+ font-size:32px;
+ color:#ae8198;
+ font-style:italic;
+ margin-bottom:20px;
+}
+
+.signature {
+ text-align:right;
+ color:#a47791;
+ font-style:italic;
+ font-size:25px;
+}
+
+footer {
+ padding:35px 15px;
+ text-align:center;
+ color:#71879a;
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;
+ font-size:18px;
+}
+
+.music-btn {
+ position:fixed;
+ bottom:18px;
+ right:15px;
+ z-index:20;
+ border:1px solid #ffffff;
+ border-radius:30px;
+ background:#405d75e8;
+ color:white;
+ padding:12px 17px;
+ font-size:10px;
+ box-shadow:0 5px 20px #263f5533;
+}
+
+@media(max-width:480px) {
+ .flower-garden {gap:7px}
+ .flower {font-size:34px;padding:12px 5px}
+ .final-card {padding:23px}
+ .final-card p {font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<!-- PORTADA -->
+
+<header class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">A tiny winter wonderland</div>
+
+  <h1>Flowers<br>Under the Snow</h1>
+
+  <p>
+   Un pequeño bosque, algunas flores,
+   un zorrito curioso y un lugar
+   preparado especialmente para ti.
+  </p>
+
+  <button class="main-btn"
+   onclick="document.getElementById('fox-section').scrollIntoView({behavior:'smooth'})">
+   ENTRAR AL BOSQUE ♡
+  </button>
+ </div>
+</header>
+
+<!-- ZORRITO -->
+
+<section id="fox-section">
+ <div class="section-label">A little forest friend</div>
+
+ <h2>¡Mira quién está aquí!</h2>
+
+ <p class="description">
+  Parece que alguien estaba esperando tu visita.
+  Tiene algo que contarte...
+ </p>
+
+ <div class="panel">
+  <div class="fox-container">
+   <div class="fox" onclick="foxTalk()">🦊</div>
+  </div>
+
+  <div id="foxMessage">
+   ¡Tócame la nariz!
+  </div>
+
+  <p class="description">
+   Psst... este zorrito es bastante curioso.
+  </p>
+ </div>
+</section>
+
+<!-- FLORES -->
+
+<section id="flowers">
+ <div class="section-label">A garden just for you</div>
+
+ <h2>Un jardín en invierno.</h2>
+
+ <p class="description">
+  Aunque haga frío, siempre hay flores
+  que encuentran la manera de florecer.
+  Tocá alguna para descubrir algo.
+ </p>
+
+ <div class="flower-garden">
+  <button class="flower" onclick="flowerTalk(0)">🌷<span>Una flor</span></button>
+  <button class="flower" onclick="flowerTalk(1)">🌼<span>Un deseo</span></button>
+  <button class="flower" onclick="flowerTalk(2)">🌸<span>Un secreto</span></button>
+  <button class="flower" onclick="flowerTalk(3)">🪻<span>Un detalle</span></button>
+  <button class="flower" onclick="flowerTalk(4)">🌻<span>Un abrazo</span></button>
+  <button class="flower" onclick="flowerTalk(5)">💐<span>Un regalo</span></button>
+ </div>
+
+ <div id="flowerMessage" class="quote"></div>
+</section>
+
+<!-- FRASES -->
+
+<section id="little-things">
+ <div class="section-label">Little things</div>
+
+ <h2>Pequeñas verdades.</h2>
+
+ <div class="panel">
+  <div class="quote">
+   "Si fueras una estación, serías mi invierno favorito."
+  </div>
+
+  <div class="quote">
+   "Un jardín entero no sería suficiente para guardar todas las flores que me recuerdan a ti."
+  </div>
+
+  <div class="quote">
+   "Dicen que los zorros son curiosos. Ahora entiendo por qué."
+  </div>
+ </div>
+</section>
+
+<!-- SORPRESAS -->
+
+<section id="surprises">
+ <div class="section-label">Secret garden</div>
+
+ <h2>Hay algo escondido...</h2>
+
+ <p class="description">
+  Nuestro pequeño amigo dejó algunos mensajes
+  repartidos por el bosque.
+ </p>
+
+ <div class="surprise-grid">
+  <button class="surprise" onclick="reveal(0)">🦊 El secreto del zorro</button>
+  <button class="surprise" onclick="reveal(1)">🌷 Una confesión</button>
+  <button class="surprise" onclick="reveal(2)">❄️ Un deseo</button>
+  <button class="surprise" onclick="reveal(3)">💌 Una última cosa</button>
+ </div>
+
+ <div id="surpriseText"></div>
+</section>
+
+<!-- FINAL DE AÑO -->
+
+<section class="final-scene" id="final">
+ <div class="section-label" style="color:#fff0f5">
+  One last winter night
+ </div>
+
+ <h2 style="color:white">Antes de que termine el año...</h2>
+
+ <p class="description">
+  Nuestro pequeño zorrito tiene una última carta para ti.
+ </p>
+
+ <div class="fox-container">
+  <div class="fox" onclick="showLetter()">🦊</div>
+ </div>
+
+ <button class="main-btn" onclick="showLetter()">
+  ABRIR LA ÚLTIMA CARTA ♡
+ </button>
+
+ <div class="final-card" id="letter" style="display:none">
+  <h3>Para Victoria...</h3>
+
+  <p>
+   Y así, casi sin darnos cuenta, llegamos
+   al final de otro año.
+  </p>
+
+  <p>
+   No sé exactamente qué cosas te dejó este año,
+   cuáles te hicieron reír, cuáles te costaron
+   más de lo que imaginabas o cuántas veces
+   tuviste que juntar pedacitos de ti para seguir adelante.
+   Pero espero que, entre todo eso,
+   también hayas encontrado motivos para sonreír.
+  </p>
+
+  <p>
+   Quería dejarte un pequeño rincón en algún
+   lugar de internet. Uno con flores, zorritos
+   y un poquito de frío, porque sé que son
+   algunas de las cosas que te gustan.
+   Quizás no sea un gran regalo, pero cada
+   detalle está aquí por una razón:
+   quería crear algo que tuviera un poquito de ti.
+  </p>
+
+  <p>
+   Gracias por existir, por las sonrisas que
+   provocas y por esos pequeños momentos que,
+   aunque quizás para ti sean insignificantes,
+   pueden alegrarle el día a alguien más.
+  </p>
+
+  <p>
+   Ojalá el año que comienza te encuentre
+   rodeada de cosas bonitas, de personas que
+   sepan cuidarte, de abrazos que se sientan
+   como hogar y de motivos para seguir ilusionándote.
+  </p>
+
+  <p>
+   Que nunca te falten flores, que siempre
+   encuentres algún zorrito curioso en tu camino
+   y que, incluso en los días más fríos,
+   tengas algo que te haga sentir calentito el corazón.
+  </p>
+
+  <p>
+   Y si alguna vez el mundo se vuelve demasiado
+   ruidoso, espero que recuerdes que también
+   mereces descansar, respirar y simplemente ser.
+  </p>
+
+  <p>
+   Feliz año, Victoria.
+  </p>
+
+  <p>
+   Que el próximo capítulo esté lleno de
+   pequeñas maravillas.
+  </p>
+
+  <div class="signature">
+   Con muchísimo cariño. ♡
+  </div>
+ </div>
+</section>
+
+<footer>
+ Hecho con cariño, pensando en ti.
+ <br><br>
+ ❄ Flowers Under the Snow ❄
+</footer>
+
+<button class="music-btn" id="musicButton" onclick="toggleMusic()">
+ ♫ ACTIVAR MÚSICA
+</button>
+
+<script>
+
+// NIEVE
+
+const canvas = document.getElementById('snow');
+const ctx = canvas.getContext('2d');
+let flakes = [];
+
+function resizeSnow() {
+ canvas.width = window.innerWidth;
+ canvas.height = window.innerHeight;
+
+ flakes = Array.from({length:100}, () => ({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*3+1,
+  speed:Math.random()*1+.3,
+  drift:Math.random()*.7-.35
+ }));
+}
+
+function snowAnimation() {
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ flakes.forEach(f => {
+  f.y += f.speed;
+  f.x += f.drift;
+
+  if(f.y > canvas.height) {
+   f.y = -5;
+   f.x = Math.random()*canvas.width;
+  }
+
+  if(f.x > canvas.width) f.x = 0;
+  if(f.x < 0) f.x = canvas.width;
+
+  ctx.beginPath();
+  ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,.8)';
+  ctx.fill();
+ });
+
+ requestAnimationFrame(snowAnimation);
+}
+
+resizeSnow();
+snowAnimation();
+window.addEventListener('resize',resizeSnow);
+
+// ZORRITO
+
+const foxMessages = [
+ "¡Hola! Soy el guardián de este bosque. ¿Viniste a visitarme?",
+ "Dicen que las flores duermen en invierno. Yo creo que están soñando.",
+ "Tengo frío en las patitas. ¿Me acompañas un ratito?",
+ "Mi trabajo es proteger este bosque. Mi pasatiempo es comer.",
+ "Te estaba esperando. No se lo digas a nadie.",
+ "¿Sabías que los zorros utilizan su oído para encontrar presas bajo la nieve?"
+];
+
+let foxIndex=0;
+
+function foxTalk() {
+ document.getElementById('foxMessage').textContent =
+ foxMessages[foxIndex % foxMessages.length];
+ foxIndex++;
+}
+
+// FLORES
+
+const flowerMessages = [
+ "Ojalá hoy encuentres algo que te haga sonreír.",
+ "Incluso el invierno tiene su propia manera de ser bonito.",
+ "Hay flores que florecen en primavera y personas que iluminan cualquier estación.",
+ "Esta flor tiene una misión: recordarte que mereces cosas bonitas.",
+ "Te mando un abrazo de esos que duran un poquito más.",
+ "Si pudiera regalarte un jardín, tendría una flor por cada motivo para sonreír."
+];
+
+function flowerTalk(i) {
+ const box=document.getElementById('flowerMessage');
+ box.textContent=flowerMessages[i];
+}
+
+// SORPRESAS
+
+const surpriseMessages = [
+ "El zorrito dice que eres su humana favorita. No tiene pruebas, pero tampoco dudas.",
+ "Tengo una debilidad por las cosas bonitas. Por eso este pequeño bosque tiene un poquito de ti.",
+ "Deseo que el año que viene te regale más razones para sonreír que motivos para preocuparte.",
+ "Gracias por llegar hasta aquí. Este pequeño universo fue creado pensando en ti. ♡"
+];
+
+function reveal(i) {
+ const box=document.getElementById('surpriseText');
+ box.classList.remove('show');
+
+ setTimeout(()=>{
+  box.textContent=surpriseMessages[i];
+  box.classList.add('show');
+ },150);
+}
+
+// CARTA FINAL
+
+function showLetter() {
+ const letter=document.getElementById('letter');
+ letter.style.display='block';
+ letter.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// MÚSICA ORIGINAL
+
+let audioContext=null;
+let musicPlaying=false;
+let musicTimer=null;
+let master=null;
+let note=0;
+
+const melody=[
+ 261.63,329.63,392,329.63,
+ 293.66,349.23,440,349.23,
+ 261.63,329.63,392,440,
+ 392,349.23,329.63,293.66
+];
+
+function playNote() {
+ if(!musicPlaying) return;
+
+ const now=audioContext.currentTime;
+ const freq=melody[note%melody.length];
+ note++;
+
+ function tone(frequency,delay,duration,volume) {
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  osc.type='sine';
+  osc.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(0,now+delay);
+  gain.gain.linearRampToValueAtTime(volume,now+delay+.3);
+  gain.gain.exponentialRampToValueAtTime(.001,now+delay+duration);
+
+  osc.connect(gain);
+  gain.connect(master);
+
+  osc.start(now+delay);
+  osc.stop(now+delay+duration+.1);
+ }
+
+ tone(freq,0,2.5,.055);
+ tone(freq*1.5,.2,2,.018);
+ tone(freq/2,.1,3,.025);
+}
+
+async function toggleMusic() {
+ const btn=document.getElementById('musicButton');
+
+ if(!audioContext) {
+  audioContext=new(window.AudioContext||window.webkitAudioContext)();
+  master=audioContext.createGain();
+  master.gain.value=.45;
+  master.connect(audioContext.destination);
+ }
+
+ if(musicPlaying) {
+  musicPlaying=false;
+  clearInterval(musicTimer);
+  master.gain.setTargetAtTime(0,audioContext.currentTime,.2);
+  btn.textContent='♫ ACTIVAR MÚSICA';
+ } else {
+  await audioContext.resume();
+  musicPlaying=true;
+  master.gain.setTargetAtTime(.45,audioContext.currentTime,.2);
+  playNote();
+  musicTimer=setInterval(playNote,1900);
+  btn.textContent='♫ PAUSAR MÚSICA';
+ }
+}
+
+</script>
+</body>
+</html>
